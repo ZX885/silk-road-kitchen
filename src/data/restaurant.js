@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @typedef {Object} Restaurant
  * @property {string} name - Name shown in the app
  * @property {string} openingHours - Opening hours text for the Home screen

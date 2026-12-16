@@ -1,4 +1,4 @@
-﻿import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
 import { Colors, FontSizes, MIN_BUTTON_HEIGHT } from "@/constants/theme";
 

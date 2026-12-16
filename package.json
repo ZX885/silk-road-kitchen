@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "silk-road-kitchen",
   "version": "1.0.0",
   "main": "expo-router/entry",
@@ -34,5 +34,9 @@
     "web": "expo start --web",
     "lint": "expo lint"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^58.0.4"
+  }
 }

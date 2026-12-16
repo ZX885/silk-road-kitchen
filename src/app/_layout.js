@@ -1,4 +1,4 @@
-﻿import { Stack } from "expo-router";
+import { Stack } from "expo-router";
 
 import { Colors, FontSizes } from "@/constants/theme";
 

@@ -1,4 +1,4 @@
-﻿// Brand colours and sizes for Silk Road Kitchen.
+// Brand colours and sizes for Silk Road Kitchen.
 // Big text and big buttons, so that everybody can use the app.
 
 export const Colors = {
