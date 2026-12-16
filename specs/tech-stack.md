@@ -2,21 +2,73 @@
 
 | Layer | Choice | Why |
 |---|---|---|
-| Language | TypeScript | Types catch mistakes early, and the agent writes better code with them |
+| Language | JavaScript (JSX), no TypeScript. Types are documented with JSDoc comments | Simple to read for a first-year student |
 | Framework | React Native with **Expo** | One codebase for Android and iPhone (Aziza's requirement) |
 | Navigation | Expo Router (file-based, tabs) | Comes with the default Expo template |
-| Data | Mock data in TypeScript files, no server yet | TODO: where do menu items and tables come from? |
-| Saving bookings | TODO: decide (for example, AsyncStorage on the phone) | TODO |
-| Styling | React Native `StyleSheet` | TODO: brand colours, font size for Aziza's parents |
+| Data | Mock data in plain JavaScript arrays: `src/data/menu.js` (menu items) and `src/data/tables.js` (tables). No server yet | The restaurant has no API; a fixed list of dishes and tables is enough for v1 |
+| Saving bookings | `@react-native-async-storage/async-storage` on the phone | Bookings stay in My Bookings after the app is closed; works on Android, iPhone and web |
+| Shared state | React Context (built into React): one `BookingDraftContext` holds the chosen slot and the pre-order dishes while the guest moves between Book, Menu, Dish details and Pre-order | No extra library needed |
+| Styling | React Native `StyleSheet` (see below) | Built in |
+
+## Look and feel (for Aziza's parents)
+- Colours: terracotta `#B5432B` (buttons, active tab), cream `#FFF6E5`
+  (background), dark brown `#3B2416` (text), gold `#D9A441` (small highlights,
+  status badges). Keep them in one file, `src/constants/theme.js`.
+- Body text 18 px, titles 24 px or bigger, prices in bold.
+- Every button is at least 56 px high and full width where possible.
+- Prices are shown as `65 000 UZS` (space between thousands).
+- Dark text on light background only; contrast must stay easy to read.
 
 ## Data model
-The data model follows the class diagram in `docs/uml/`. TODO: list the main
-types (classes) and their fields.
+The data model follows the class diagram in `docs/uml/class-diagram.jpg`. Each
+class is documented with a JSDoc `@typedef` in `src/data/types.js`.
+
+- **MenuItem**: `name`, `category` (Plov, Salads, Drinks), `priceUZS` (int),
+  `prepMinutes` (int). We also add `id`, `description` (for example
+  "Beef, rice, carrot") and `image` because the Menu screen needs them.
+  No methods.
+- **Table**: `number` (int), `seats` (int). Method `isFree(date, time)`
+  returns true when no non-cancelled booking uses this table at that date and time.
+- **Customer**: `name`, `phone`. Method `makeBooking()` returns a Booking.
+- **Booking**: `date`, `time`, `guests`, `status`, plus `confirmationNumber`,
+  `tableNumber` and `customer` (needed by My Bookings and the confirmation
+  screen). Methods `confirm()` and `cancel()`. A Booking has 0..1 PreOrder
+  and reserves 1 Table.
+- **Status**: `requested`, `confirmed`, `cancelled`.
+- **PreOrder**: `placedAt` and a list of OrderItem. Methods `total()` (UZS) and
+  `startCookingTime()` (booking time minus the longest `prepMinutes`).
+- **OrderItem**: `menuItem` and `quantity`. Method `subtotal()`.
+
+The class diagram and sequence diagram use **BookingService** and **Kitchen**.
+In code, `src/services/bookingService.js` has `findFreeTable(date, time, guests)`
+and `createBooking(customer, slot, dishes)`, and `sendPreOrder(preOrder)`
+simulates the kitchen (it only saves the pre-order, no network).
+
+## Where bookings live
+The list of bookings lives in `src/services/bookingService.js`. In Phases 4-6 it
+is an in-memory array (lost when the app closes); in Phase 7 it is saved with
+AsyncStorage. `Table.isFree(date, time)` reads this list.
+
+## Known limitations
+- **Booking length:** a table is taken only for the exact start time of a
+  booking. There is no duration, so a booking at 19:00 does not block the same
+  table at 19:30. Accepted for v1 to keep the code simple.
+
+## Project folders
+- `src/app/` — screens (Expo Router)
+- `src/components/` — small reusable pieces (buttons, dish row, stepper)
+- `src/data/` — mock data and JSDoc types
+- `src/services/` — booking logic and saving to AsyncStorage
+- `src/context/` — `BookingDraftContext`
 
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,
   or press `w` to open the app in a web browser.
+- Check: `npx expo lint` (there is no TypeScript compile step).
 
 ## What we are not using
 - No backend server or database in the first version
-- TODO
+- No TypeScript (the template's `.tsx` files are converted in Phase 1)
+- No state library (Redux, Zustand) and no UI library
+- No payment, push notification or map library
+- No new library without asking first

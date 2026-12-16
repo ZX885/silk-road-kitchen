@@ -23,5 +23,6 @@ This project is built with spec-driven development.
   documentation for agents: https://docs.expo.dev/llms.txt
 
 ## Checks
-- `npx tsc --noEmit` must pass before you say a task is done.
+- The project uses JavaScript (no TypeScript). `npx expo lint` must pass
+  before you say a task is done.
 - Tell me how to see the change in the app (which screen, which button).
