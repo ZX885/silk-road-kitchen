@@ -33,9 +33,10 @@
  * @property {string} time - for example "19:00"
  * @property {number} guests
  * @property {"requested" | "confirmed" | "cancelled"} status
- * @property {string} confirmationNumber - for example "SRK-1042" (Phase 4)
+ * @property {string} confirmationNumber - for example "SRK-1001"
  * @property {number} tableNumber
  * @property {Customer} customer
+ * @property {PreOrder | null} preOrder - null when no dishes were ordered
  */
 
 /**
@@ -50,6 +51,7 @@
  * @typedef {Object} PreOrder
  * @property {string} placedAt
  * @property {OrderItem[]} items
+ * @property {string} confirmationNumber - the booking this order belongs to
  */
 
 export {};
