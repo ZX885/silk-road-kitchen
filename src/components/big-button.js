@@ -7,7 +7,12 @@ import { Colors, FontSizes, MIN_BUTTON_HEIGHT } from "@/constants/theme";
 export default function BigButton({ label, onPress, disabled = false }) {
   return (
     <Pressable
-      onPress={disabled ? undefined : onPress}
+      disabled={disabled}
+      onPress={() => {
+        if (!disabled) {
+          onPress();
+        }
+      }}
       style={({ pressed }) => [
         styles.button,
         disabled && styles.disabled,

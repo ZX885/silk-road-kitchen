@@ -60,6 +60,10 @@ export default function Book() {
   }
 
   function chooseDishes() {
+    // Only go on when a free table was found.
+    if (!result || result === "none") {
+      return;
+    }
     chooseSlot(
       { date, time, guests, tableNumber: result.number },
       { name: name.trim(), phone: phone.trim() }

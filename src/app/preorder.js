@@ -25,6 +25,13 @@ export default function PreOrder() {
   // The kitchen needs 2 hours, so dishes cannot be added later than that.
   const tooLate = minutesUntil(slot.date, slot.time) < 120;
 
+  function addDish() {
+    if (tooLate) {
+      return;
+    }
+    router.push("/menu");
+  }
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.summary}>{formatSlot(slot)}</Text>
@@ -49,7 +56,7 @@ export default function PreOrder() {
       ))}
 
       <View style={styles.space} />
-      <BigButton label="+ Add dish" disabled={tooLate} onPress={() => router.push("/menu")} />
+      <BigButton label="+ Add dish" disabled={tooLate} onPress={addDish} />
 
       <Text style={styles.total}>Total: {formatPrice(preOrderTotal(dishes))}</Text>
     </ScrollView>
