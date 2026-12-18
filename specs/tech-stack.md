@@ -9,6 +9,7 @@
 | Saving bookings | `@react-native-async-storage/async-storage` on the phone | Bookings stay in My Bookings after the app is closed; works on Android, iPhone and web |
 | Shared state | React Context (built into React): one `BookingDraftContext` holds the chosen slot and the pre-order dishes while the guest moves between Book, Menu, Dish details and Pre-order | No extra library needed |
 | Styling | React Native `StyleSheet` (see below) | Built in |
+| Code check (dev tools only) | `eslint` and `eslint-config-expo`, run with `npx expo lint` | Finds mistakes in JavaScript, since there is no TypeScript; they are not part of the app |
 
 ## Look and feel (for Aziza's parents)
 - Colours: terracotta `#B5432B` (buttons, active tab), cream `#FFF6E5`
