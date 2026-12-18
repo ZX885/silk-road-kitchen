@@ -7,12 +7,12 @@ and merged on its own, on its own git branch. The order follows the user flow in
 Pre-order screen needs it.
 
 ## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Convert the project to JavaScript (`.js` / `.jsx`) and remove TypeScript
+- [x] Remove the example code of the Expo template (`npm run reset-project`)
+- [x] Convert the project to JavaScript (`.js` / `.jsx`) and remove TypeScript
       files and settings
-- [ ] Tab bar with Home, Menu and Bookings (the screen title of the Bookings
+- [x] Tab bar with Home, Menu and Bookings (the screen title of the Bookings
       tab is "My bookings"), with the brand colours
-- [ ] Home screen as in `docs/wireframes/screens1.jpg`: restaurant name, photo,
+- [x] Home screen as in `docs/wireframes/screens1.jpg`: restaurant name, photo,
       "Open daily 11:00-23:00", "Book a table" and "View menu" buttons
 
 ## Phase 2 — Menu
