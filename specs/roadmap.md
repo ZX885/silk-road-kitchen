@@ -52,23 +52,24 @@ Pre-order screen needs it.
       pre-order" and back to the Pre-order screen with the new dish listed
 
 ## Phase 4 — Confirm booking and My bookings
-- [ ] Add `@react-native-async-storage/async-storage` (already approved) and save
+- [x] Add `@react-native-async-storage/async-storage` (already approved) and save
       every booking and the confirmation counter so they stay after the app is
       closed (no in-memory list)
-- [ ] `createBooking(customer, slot, dishes)` creates a `Booking` with status
+- [x] `createBooking(customer, slot, dishes)` creates a `Booking` with status
       `confirmed`, a `PreOrder` (when there are dishes) and a confirmation
-      number like `SRK-1042`, and saves it
-- [ ] `sendPreOrder(preOrder)` simulates the kitchen: it records the dish list
+      number (the first is `SRK-1001`), and saves it; for a slot less than 2 hours
+      away the dishes are ignored and the booking is saved without dishes
+- [x] `sendPreOrder(preOrder)` simulates the kitchen: it records the dish list
       and quantities and returns "received"
-- [ ] "Confirm booking" button on the Pre-order screen runs the steps above
-- [ ] Booking confirmed screen as in wireframe 5: check mark, "Your table is
-      booked!", number, date, time, guests, dishes and total, with "My Bookings"
+- [x] "Confirm booking" button on the Pre-order screen runs the steps above
+- [x] Booking confirmed screen as in wireframe 5: check mark, "Your table is
+      booked!", number, date, time, guests, dishes and total, with "My bookings"
       and "Home" buttons; the draft is cleared afterwards
-- [ ] "My bookings" screen (Bookings tab) as in wireframe 6: one card per booking
+- [x] "My bookings" screen (Bookings tab) as in wireframe 6: one card per booking
       with date, time, guests, table number, status badge and the pre-order list
-- [ ] "Cancel" button with a confirm question; it sets status `cancelled`, so the
+- [x] "Cancel" button with an in-app Modal question ("Yes, cancel" / "No, keep it"); it sets status `cancelled`, so the
       table is free again in `tableIsFree`
-- [ ] Empty state text when there are no bookings yet
+- [x] Empty state text when there are no bookings yet
 
 Later (not planned yet): online payment, reminders, a kitchen screen, reviews,
 loyalty points, suggested alternative times when no table is free.

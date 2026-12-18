@@ -37,19 +37,22 @@ class is documented with a JSDoc `@typedef` in `src/data/types.js`.
   screen). Methods `confirm()` and `cancel()`. A Booking has 0..1 PreOrder
   and reserves 1 Table.
 - **Status**: `requested`, `confirmed`, `cancelled`.
-- **PreOrder**: `placedAt` and a list of OrderItem. In code: the plain function
+- **PreOrder**: `placedAt`, a list of OrderItem and `confirmationNumber` (not in the class
+  diagram; added so each kitchen order knows its booking). In code: the plain function
   `preOrderTotal(dishes)` (UZS) in `src/utils/pre-order.js`. Method `startCookingTime()` (booking time minus the longest `prepMinutes`).
 - **OrderItem**: `menuItem` and `quantity`. In code: the plain function `orderItemSubtotal(item)`.
 
 The class diagram and sequence diagram use **BookingService** and **Kitchen**.
-In code, `src/services/bookingService.js` has `async findFreeTable(date, time, guests)`
-and `createBooking(customer, slot, dishes)`, and `sendPreOrder(preOrder)`
+In code, `src/services/bookingService.js` has `async findFreeTable(date, time, guests)`,
+`async getBookings()`, `async createBooking(customer, slot, dishes)` and
+`async cancelBooking(number)`; `async sendPreOrder(preOrder)`
 simulates the kitchen (it only saves the pre-order, no network).
 
 ## Where bookings live
 The list of bookings lives in `src/services/bookingService.js` and is saved with
-AsyncStorage (added in Phase 4; there is no in-memory list). Until Phase 4 saves
-the first booking the list is empty, so every table is free in Phase 3.
+AsyncStorage under the keys `bookings` (newest first), `confirmationCounter` (last
+number used, starts at 1000) and `kitchenOrders` (the simulated kitchen). There is no
+in-memory list. The list is empty until the first booking is saved.
 `tableIsFree` is given this list.
 
 ## Known limitations
