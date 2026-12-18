@@ -16,16 +16,16 @@ Pre-order screen needs it.
       "Open daily 11:00-23:00", "Book a table" and "View menu" buttons
 
 ## Phase 2 — Menu, Dish details and BookingDraftContext
-- [ ] `src/data/types.js` with JSDoc for `MenuItem`, and mock data in
+- [x] `src/data/types.js` with JSDoc for `MenuItem`, and mock data in
       `src/data/menu.js` (at least Plov, Samsa, Achichuk salad, one drink)
-- [ ] Menu screen with category buttons (Plov, Salads, Drinks) that filter the list
-- [ ] Each row shows photo, name, short description and price in UZS
+- [x] Menu screen with category buttons (Plov, Salads, Drinks) that filter the list
+- [x] Each row shows photo, name, short description and price in UZS
       (for example `65 000 UZS`); tapping a row opens Dish details
-- [ ] Dish details screen: back arrow, big photo, name, price, and
+- [x] Dish details screen: back arrow, big photo, name, price, and
       "Ready in about 60 minutes" from `prepMinutes`
-- [ ] Portion selector with - and + buttons (minimum 1)
-- [ ] `BookingDraftContext` with `addDish(menuItem, quantity)` and the dish list
-- [ ] "Add to pre-order" button adds the dish to the draft and shows a short
+- [x] Portion selector with - and + buttons (minimum 1)
+- [x] `BookingDraftContext` with `addDish(menuItem, quantity)` and the dish list
+- [x] "Add to pre-order" button adds the dish to the draft and shows a short
       confirmation
 
 ## Phase 3 — Book a table, availability and Pre-order

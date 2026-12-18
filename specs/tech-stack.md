@@ -62,6 +62,7 @@ the first booking the list is empty, so every table is free in Phase 3.
 - `src/data/` — mock data and JSDoc types
 - `src/services/` — booking logic and saving to AsyncStorage (Phase 4)
 - `src/context/` — `BookingDraftContext`
+- `src/utils/` — small helper functions (for example `formatPrice`)
 
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,
