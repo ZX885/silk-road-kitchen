@@ -12,4 +12,44 @@
  * @property {*} image - null for now (the app shows a placeholder block)
  */
 
+/**
+ * One table of the restaurant.
+ * @typedef {Object} Table
+ * @property {number} number - 1 to 6
+ * @property {number} seats
+ */
+
+/**
+ * The guest who books.
+ * @typedef {Object} Customer
+ * @property {string} name
+ * @property {string} phone
+ */
+
+/**
+ * A table booking.
+ * @typedef {Object} Booking
+ * @property {string} date - for example "2026-12-18"
+ * @property {string} time - for example "19:00"
+ * @property {number} guests
+ * @property {"requested" | "confirmed" | "cancelled"} status
+ * @property {string} confirmationNumber - for example "SRK-1042" (Phase 4)
+ * @property {number} tableNumber
+ * @property {Customer} customer
+ */
+
+/**
+ * One dish of a pre-order.
+ * @typedef {Object} OrderItem
+ * @property {MenuItem} menuItem
+ * @property {number} quantity
+ */
+
+/**
+ * The dishes ordered together with a booking.
+ * @typedef {Object} PreOrder
+ * @property {string} placedAt
+ * @property {OrderItem[]} items
+ */
+
 export {};

@@ -6,6 +6,7 @@ export const Colors = {
   cream: "#FFF6E5", // background
   brown: "#3B2416", // text
   gold: "#D9A441", // small highlights, status badges
+  danger: "#B00020", // red error messages
 };
 
 export const FontSizes = {

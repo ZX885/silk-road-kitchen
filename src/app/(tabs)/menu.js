@@ -2,12 +2,15 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
+import BigButton from "@/components/big-button";
 import DishRow from "@/components/dish-row";
 import { Colors, FontSizes, MIN_BUTTON_HEIGHT } from "@/constants/theme";
+import { useBookingDraft } from "@/context/booking-draft-context";
 import { CATEGORIES, menu } from "@/data/menu";
 
 export default function Menu() {
   const router = useRouter();
+  const { slot } = useBookingDraft();
   const [category, setCategory] = useState("Plov");
 
   // Only the dishes of the selected category
@@ -15,6 +18,11 @@ export default function Menu() {
 
   return (
     <View style={styles.screen}>
+      {slot !== null && (
+        <View style={styles.back}>
+          <BigButton label="Back to pre-order" onPress={() => router.navigate("/preorder")} />
+        </View>
+      )}
       <View style={styles.categories}>
         {CATEGORIES.map((name) => (
           <Pressable
@@ -44,6 +52,10 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: Colors.cream,
+  },
+  back: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
   categories: {
     flexDirection: "row",
