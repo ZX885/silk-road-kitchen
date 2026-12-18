@@ -29,26 +29,26 @@ Pre-order screen needs it.
       confirmation
 
 ## Phase 3 — Book a table, availability and Pre-order
-- [ ] `Table` and `Booking` types and mock tables in `src/data/tables.js`
-- [ ] Book a table screen as in wireframe 3: date chosen with buttons for the
+- [x] `Table` and `Booking` types and mock tables in `src/data/tables.js`
+- [x] Book a table screen as in wireframe 3: date chosen with buttons for the
       next 7 days, time chosen with buttons for 30-minute slots from 11:00 to
       22:30 (no date-picker library, no typing), guests (- / +), name, phone,
       with simple checks (name and phone not empty, guests at least 1)
-- [ ] `findFreeTable(date, time, guests)` in `src/services/bookingService.js`
-      using `Table.isFree`; returns a table or `null`. It reads the list of
+- [x] `findFreeTable(date, time, guests)` in `src/services/bookingService.js`
+      (async) using `tableIsFree`; returns a table or `null`. It reads the list of
       bookings, which is empty until Phase 4 saves the first one
-- [ ] "Check availability" shows "Table free at 19:00" or "No table at this
+- [x] "Check availability" shows "Table free at 19:00" or "No table at this
       time, please choose another time" (no suggested times)
-- [ ] "Choose dishes" button is enabled only when a table is free; it saves the
+- [x] "Choose dishes" button is enabled only when a table is free; it saves the
       slot in the context and opens the Pre-order screen
-- [ ] Pre-order screen as in wireframe 4: booking summary line, one row per dish
+- [x] Pre-order screen as in wireframe 4: booking summary line, one row per dish
       with - / + and price, "+ Add dish" opening the Menu
-- [ ] `OrderItem.subtotal()` and `PreOrder.total()`; the total in UZS updates
+- [x] `orderItemSubtotal()` and `preOrderTotal()`; the total in UZS updates
       when quantities change; minus on quantity 1 removes the dish
-- [ ] 2-hour rule: if the booking starts in less than 2 hours, dishes cannot be
+- [x] 2-hour rule: if the booking starts in less than 2 hours, dishes cannot be
       added and the message "Order at least 2 hours ahead" is shown in red
       (a booking with no dishes is still allowed)
-- [ ] The loop of the sequence diagram works: Menu, Dish details, "Add to
+- [x] The loop of the sequence diagram works: Menu, Dish details, "Add to
       pre-order" and back to the Pre-order screen with the new dish listed
 
 ## Phase 4 — Confirm booking and My bookings
@@ -67,7 +67,7 @@ Pre-order screen needs it.
 - [ ] "My bookings" screen (Bookings tab) as in wireframe 6: one card per booking
       with date, time, guests, table number, status badge and the pre-order list
 - [ ] "Cancel" button with a confirm question; it sets status `cancelled`, so the
-      table is free again in `Table.isFree`
+      table is free again in `tableIsFree`
 - [ ] Empty state text when there are no bookings yet
 
 Later (not planned yet): online payment, reminders, a kitchen screen, reviews,

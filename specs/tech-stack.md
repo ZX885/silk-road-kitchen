@@ -14,7 +14,7 @@
 ## Look and feel (for Aziza's parents)
 - Colours: terracotta `#B5432B` (buttons, active tab), cream `#FFF6E5`
   (background), dark brown `#3B2416` (text), gold `#D9A441` (small highlights,
-  status badges). Keep them in one file, `src/constants/theme.js`.
+  status badges), danger red `#B00020` (error messages). Keep them in one file, `src/constants/theme.js`.
 - Body text 18 px, titles 24 px or bigger, prices in bold.
 - Every button is at least 56 px high and full width where possible.
 - Prices are shown as `65 000 UZS` (space between thousands).
@@ -28,20 +28,21 @@ class is documented with a JSDoc `@typedef` in `src/data/types.js`.
   `prepMinutes` (int). We also add `id`, `description` (for example
   "Beef, rice, carrot") and `image` because the Menu screen needs them.
   No methods.
-- **Table**: `number` (int), `seats` (int). Method `isFree(date, time)`
-  returns true when no non-cancelled booking uses this table at that date and time.
+- **Table**: `number` (int), `seats` (int). In code the check is the plain function
+  `tableIsFree(table, date, time, bookings)` in `src/data/tables.js`: true when no
+  non-cancelled booking uses this table at that date and time.
 - **Customer**: `name`, `phone`. Method `makeBooking()` returns a Booking.
 - **Booking**: `date`, `time`, `guests`, `status`, plus `confirmationNumber`,
   `tableNumber` and `customer` (needed by My Bookings and the confirmation
   screen). Methods `confirm()` and `cancel()`. A Booking has 0..1 PreOrder
   and reserves 1 Table.
 - **Status**: `requested`, `confirmed`, `cancelled`.
-- **PreOrder**: `placedAt` and a list of OrderItem. Methods `total()` (UZS) and
-  `startCookingTime()` (booking time minus the longest `prepMinutes`).
-- **OrderItem**: `menuItem` and `quantity`. Method `subtotal()`.
+- **PreOrder**: `placedAt` and a list of OrderItem. In code: the plain function
+  `preOrderTotal(dishes)` (UZS) in `src/utils/pre-order.js`. Method `startCookingTime()` (booking time minus the longest `prepMinutes`).
+- **OrderItem**: `menuItem` and `quantity`. In code: the plain function `orderItemSubtotal(item)`.
 
 The class diagram and sequence diagram use **BookingService** and **Kitchen**.
-In code, `src/services/bookingService.js` has `findFreeTable(date, time, guests)`
+In code, `src/services/bookingService.js` has `async findFreeTable(date, time, guests)`
 and `createBooking(customer, slot, dishes)`, and `sendPreOrder(preOrder)`
 simulates the kitchen (it only saves the pre-order, no network).
 
@@ -49,7 +50,7 @@ simulates the kitchen (it only saves the pre-order, no network).
 The list of bookings lives in `src/services/bookingService.js` and is saved with
 AsyncStorage (added in Phase 4; there is no in-memory list). Until Phase 4 saves
 the first booking the list is empty, so every table is free in Phase 3.
-`Table.isFree(date, time)` reads this list.
+`tableIsFree` is given this list.
 
 ## Known limitations
 - **Booking length:** a table is taken only for the exact start time of a
