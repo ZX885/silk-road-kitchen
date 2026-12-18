@@ -15,15 +15,12 @@ Pre-order screen needs it.
 - [x] Home screen as in `docs/wireframes/screens1.jpg`: restaurant name, photo,
       "Open daily 11:00-23:00", "Book a table" and "View menu" buttons
 
-## Phase 2 — Menu
+## Phase 2 — Menu, Dish details and BookingDraftContext
 - [ ] `src/data/types.js` with JSDoc for `MenuItem`, and mock data in
       `src/data/menu.js` (at least Plov, Samsa, Achichuk salad, one drink)
 - [ ] Menu screen with category buttons (Plov, Salads, Drinks) that filter the list
 - [ ] Each row shows photo, name, short description and price in UZS
-      (for example `65 000 UZS`)
-- [ ] Tapping a row opens the dish details route (a placeholder is enough)
-
-## Phase 3 — Dish details
+      (for example `65 000 UZS`); tapping a row opens Dish details
 - [ ] Dish details screen: back arrow, big photo, name, price, and
       "Ready in about 60 minutes" from `prepMinutes`
 - [ ] Portion selector with - and + buttons (minimum 1)
@@ -31,21 +28,19 @@ Pre-order screen needs it.
 - [ ] "Add to pre-order" button adds the dish to the draft and shows a short
       confirmation
 
-## Phase 4 — Book a table and check availability
+## Phase 3 — Book a table, availability and Pre-order
 - [ ] `Table` and `Booking` types and mock tables in `src/data/tables.js`
 - [ ] Book a table screen as in wireframe 3: date chosen with buttons for the
       next 7 days, time chosen with buttons for 30-minute slots from 11:00 to
       22:30 (no date-picker library, no typing), guests (- / +), name, phone,
       with simple checks (name and phone not empty, guests at least 1)
 - [ ] `findFreeTable(date, time, guests)` in `src/services/bookingService.js`
-      using `Table.isFree`; returns a table or `null`
-- [ ] "Check availability" shows "Table free at 19:00" or
-      "No table, try 19:30 / 20:00" (the next free times) and tapping a suggested
-      time fills the time field
+      using `Table.isFree`; returns a table or `null`. It reads the list of
+      bookings, which is empty until Phase 4 saves the first one
+- [ ] "Check availability" shows "Table free at 19:00" or "No table at this
+      time, please choose another time" (no suggested times)
 - [ ] "Choose dishes" button is enabled only when a table is free; it saves the
       slot in the context and opens the Pre-order screen
-
-## Phase 5 — Pre-order
 - [ ] Pre-order screen as in wireframe 4: booking summary line, one row per dish
       with - / + and price, "+ Add dish" opening the Menu
 - [ ] `OrderItem.subtotal()` and `PreOrder.total()`; the total in UZS updates
@@ -56,27 +51,24 @@ Pre-order screen needs it.
 - [ ] The loop of the sequence diagram works: Menu, Dish details, "Add to
       pre-order" and back to the Pre-order screen with the new dish listed
 
-## Phase 6 — Confirm booking
+## Phase 4 — Confirm booking and My bookings
+- [ ] Add `@react-native-async-storage/async-storage` (already approved) and save
+      every booking and the confirmation counter so they stay after the app is
+      closed (no in-memory list)
 - [ ] `createBooking(customer, slot, dishes)` creates a `Booking` with status
       `confirmed`, a `PreOrder` (when there are dishes) and a confirmation
-      number like `SRK-1042`; the counter and the bookings list are kept in
-      memory (AsyncStorage is added only in Phase 7)
+      number like `SRK-1042`, and saves it
 - [ ] `sendPreOrder(preOrder)` simulates the kitchen: it records the dish list
       and quantities and returns "received"
 - [ ] "Confirm booking" button on the Pre-order screen runs the steps above
 - [ ] Booking confirmed screen as in wireframe 5: check mark, "Your table is
       booked!", number, date, time, guests, dishes and total, with "My Bookings"
       and "Home" buttons; the draft is cleared afterwards
-
-## Phase 7 — My bookings (save and cancel)
-- [ ] Add `@react-native-async-storage/async-storage` (already approved) and save
-      every booking and the confirmation counter so they stay after the app is
-      closed; saving replaces the in-memory list from Phases 4-6
-- [ ] "My bookings" screen (Bookings tab) as in wireframe 6: one card per booking with date, time,
-      guests, table number, status badge and the pre-order list
+- [ ] "My bookings" screen (Bookings tab) as in wireframe 6: one card per booking
+      with date, time, guests, table number, status badge and the pre-order list
 - [ ] "Cancel" button with a confirm question; it sets status `cancelled`, so the
       table is free again in `Table.isFree`
 - [ ] Empty state text when there are no bookings yet
 
 Later (not planned yet): online payment, reminders, a kitchen screen, reviews,
-loyalty points.
+loyalty points, suggested alternative times when no table is free.

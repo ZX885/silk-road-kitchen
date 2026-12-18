@@ -7,7 +7,7 @@
 | Navigation | Expo Router (file-based, tabs) | Comes with the default Expo template |
 | Data | Mock data in plain JavaScript arrays: `src/data/menu.js` (menu items) and `src/data/tables.js` (tables). No server yet | The restaurant has no API; a fixed list of dishes and tables is enough for v1 |
 | Saving bookings | `@react-native-async-storage/async-storage` on the phone | Bookings stay in My Bookings after the app is closed; works on Android, iPhone and web |
-| Shared state | React Context (built into React): one `BookingDraftContext` holds the chosen slot and the pre-order dishes while the guest moves between Book, Menu, Dish details and Pre-order | No extra library needed |
+| Shared state | React Context (built into React): one `BookingDraftContext` holds the chosen slot and the pre-order dishes while the guest moves between Book, Menu, Dish details and Pre-order. Created in Phase 2 with the dish list, the slot is added in Phase 3 | No extra library needed |
 | Styling | React Native `StyleSheet` (see below) | Built in |
 | Code check (dev tools only) | `eslint` and `eslint-config-expo`, run with `npx expo lint` | Finds mistakes in JavaScript, since there is no TypeScript; they are not part of the app |
 
@@ -46,9 +46,10 @@ and `createBooking(customer, slot, dishes)`, and `sendPreOrder(preOrder)`
 simulates the kitchen (it only saves the pre-order, no network).
 
 ## Where bookings live
-The list of bookings lives in `src/services/bookingService.js`. In Phases 4-6 it
-is an in-memory array (lost when the app closes); in Phase 7 it is saved with
-AsyncStorage. `Table.isFree(date, time)` reads this list.
+The list of bookings lives in `src/services/bookingService.js` and is saved with
+AsyncStorage (added in Phase 4; there is no in-memory list). Until Phase 4 saves
+the first booking the list is empty, so every table is free in Phase 3.
+`Table.isFree(date, time)` reads this list.
 
 ## Known limitations
 - **Booking length:** a table is taken only for the exact start time of a
@@ -59,7 +60,7 @@ AsyncStorage. `Table.isFree(date, time)` reads this list.
 - `src/app/` — screens (Expo Router)
 - `src/components/` — small reusable pieces (buttons, dish row, stepper)
 - `src/data/` — mock data and JSDoc types
-- `src/services/` — booking logic and saving to AsyncStorage
+- `src/services/` — booking logic and saving to AsyncStorage (Phase 4)
 - `src/context/` — `BookingDraftContext`
 
 ## Running the app
