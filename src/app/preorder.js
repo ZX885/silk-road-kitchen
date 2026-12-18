@@ -95,12 +95,15 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   row: {
+    flexDirection: "row",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.gold,
     gap: 8,
   },
   dishName: {
+    flex: 1,
     fontSize: FontSizes.body,
     fontWeight: "bold",
     color: Colors.brown,
@@ -109,7 +112,7 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.body,
     fontWeight: "bold",
     color: Colors.brown,
-    textAlign: "center",
+    textAlign: "right",
   },
   space: {
     height: 16,

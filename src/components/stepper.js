@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   value: {
-    minWidth: 60,
+    minWidth: 40,
     textAlign: "center",
     fontSize: FontSizes.title,
     fontWeight: "bold",

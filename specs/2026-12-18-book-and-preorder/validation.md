@@ -16,12 +16,18 @@ Run `npx expo start`. Check on the **web browser** (press `w`) and on an
 ## Manual checklist
 
 ### Book a table (compare with "3-Book a table" in `docs/wireframes/screens2.jpg`)
-- [ ] Seven date buttons: today and the next 6 days, labelled like `Fri 18 Dec`.
-      Today is selected when the screen opens.
-- [ ] 24 time buttons from 11:00 to 22:30 in steps of 30 minutes; none selected
-      at first. The selected date/time button looks clearly different.
-- [ ] On today's date, slots that have already started are greyed out and do
-      nothing when tapped. On another date all slots can be tapped.
+- [ ] Five rows with the label on the left and the field on the right: Date, Time,
+      Guests, Name, Phone.
+- [ ] Tapping Date opens a list (Modal) of seven days: today and the next 6,
+      labelled like `Fri 18 Dec`. The chosen day shows in the field; today is
+      chosen when the screen opens.
+- [ ] Tapping Time opens a list of 24 slots from 11:00 to 22:30 in steps of 30
+      minutes; none chosen at first ("Choose time" shows). The chosen slot shows
+      in the field and is highlighted in the list.
+- [ ] On today's date, slots that have already started are greyed out in the list
+      and do nothing when tapped. On another date all slots can be tapped.
+- [ ] Tapping outside the list or the Android back button closes it without
+      changing the value.
 - [ ] Guests starts at 2; `-` stops at 1; `+` stops at 8 (greyed out at 8).
 - [ ] "Check availability" with no time chosen shows a red message; with an empty
       name shows a red message; with an empty phone shows a red message. No table
@@ -47,6 +53,8 @@ Run `npx expo start`. Check on the **web browser** (press `w`) and on an
 
 ### Pre-order (compare with "4-Pre-order")
 - [ ] The top line shows the booking, for example `Fri 18 Dec · 19:00 · 4 guests`.
+- [ ] Each dish is on one line: name on the left, `-` quantity `+`, then the
+      subtotal at the right.
 - [ ] With an empty draft: "No dishes yet. You can book without dishes." and
       `Total: 0 UZS`.
 - [ ] "+ Add dish" opens the Menu; the Menu shows "Back to pre-order". Open a dish,
@@ -72,7 +80,7 @@ Run `npx expo start`. Check on the **web browser** (press `w`) and on an
 
 ### Readability for Aziza's parents
 - [ ] Body text about 18 px, titles bigger, prices bold.
-- [ ] Date buttons, time buttons, guests `-` / `+`, text fields and all action
+- [ ] Date and time fields, list items, guests `-` / `+`, text fields and all action
       buttons are at least 56 px high and easy to tap.
 - [ ] Error messages are red and readable on the cream background.
 - [ ] Nothing is cut off on a small phone: the Book screen scrolls.

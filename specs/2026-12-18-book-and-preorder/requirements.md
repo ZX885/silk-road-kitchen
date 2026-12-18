@@ -50,11 +50,17 @@ booking is Phase 4.
    `addDish` stays as it is.
 
 ### Book a table screen (`src/app/book.js`, wireframe 3)
-7. Date: 7 buttons for the next 7 days. Today is selected when the screen opens.
-8. Time: 24 buttons for 11:00-22:30. Nothing is selected when the screen opens.
-   For today, slots that have already started are greyed out and cannot be tapped.
-9. Guests: `Stepper`, from 1 to 8 (starts at 2), the `+` is disabled at 8.
-10. Name and phone: two `TextInput` fields (the phone uses the phone keyboard).
+7. Layout as in the wireframe: five rows, the label on the left (Date, Time,
+   Guests, Name, Phone) and the field on the right.
+8. Date: a select-style field. Tapping it opens a list of the next 7 days in a
+   built-in `Modal` (no library); the chosen day shows in the field. Today is
+   selected when the screen opens.
+9. Time: a select-style field with a list of 24 slots, 11:00-22:30. Nothing is
+   selected when the screen opens. For today, slots that have already started are
+   greyed out in the list and cannot be chosen.
+10. Guests: `Stepper` inline in its row, from 1 to 8 (starts at 2), the `+` is
+    disabled at 8. Name and phone: two `TextInput` fields (the phone uses the
+    phone keyboard).
 11. "Check availability" button. Checks, in this order, with a red message under
     the button: time chosen, name not empty, phone not empty (guests is already
     1 or more). If all pass, it calls `findFreeTable` and shows either
@@ -67,8 +73,8 @@ booking is Phase 4.
 
 ### Pre-order screen (`src/app/preorder.js`, wireframe 4)
 14. Top line: the booking summary, for example `Fri 18 Dec · 19:00 · 4 guests`.
-15. One row per dish in the draft: name, `Stepper` (min 0, so `-` on 1 removes the
-    dish) and the subtotal in UZS.
+15. One row per dish in the draft, all on one line: name on the left, `Stepper`
+    (min 0, so `-` on 1 removes the dish) and the subtotal in UZS on the right.
 16. "+ Add dish" button opens the Menu tab (the loop from the sequence diagram).
     After "Add to pre-order" in Dish details, going back to Pre-order shows the
     new dish. The Menu screen shows a "Back to pre-order" button when a slot is
@@ -102,11 +108,11 @@ booking is Phase 4.
   that fits the group.
 
 ## Design rules for this phase
-- Body text 18 px, titles 24 px or more, prices bold, every button, date button,
-  slot button and stepper button at least 56 px high.
+- Body text 18 px, titles 24 px or more, prices bold, every button, select field, list
+  item, text field and stepper button at least 56 px high.
 - Brand colours from `src/constants/theme.js` plus the one new `danger` red.
-  The selected date/time button is terracotta with cream text; the others are
-  cream with a brown border.
+  The select fields are white with a brown border; in their lists the chosen
+  item is terracotta with cream text and greyed-out slots are grey.
 - Prices always as `65 000 UZS`.
 
 ## Out of scope
@@ -133,4 +139,4 @@ booking is Phase 4.
   them.
 - **The "coming soon" text** in `src/app/book.js` says Phase 4; it disappears
   when the screen is replaced.
-- No new library is needed (`TextInput` and `ScrollView` are built in).
+- No new library is needed (`TextInput`, `ScrollView` and `Modal` are built in).

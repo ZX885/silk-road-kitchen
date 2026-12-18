@@ -1,8 +1,9 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import BigButton from "@/components/big-button";
+import SelectField from "@/components/select-field";
 import Stepper from "@/components/stepper";
 import { Colors, FontSizes, MIN_BUTTON_HEIGHT } from "@/constants/theme";
 import { useBookingDraft } from "@/context/booking-draft-context";
@@ -71,71 +72,60 @@ export default function Book() {
     router.push("/preorder");
   }
 
+  const dateOptions = days.map((day) => ({ value: day.value, label: day.label }));
+  const timeOptions = TIME_SLOTS.map((slotTime) => ({
+    value: slotTime,
+    label: slotTime,
+    // On today, slots that have already started cannot be chosen.
+    disabled: date === days[0].value && minutesUntil(date, slotTime) <= 0,
+  }));
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>Date</Text>
-      <View style={styles.wrap}>
-        {days.map((day) => (
-          <Pressable
-            key={day.value}
-            onPress={() => changeDate(day.value)}
-            style={[styles.choice, day.value === date && styles.selected]}>
-            <Text style={[styles.choiceText, day.value === date && styles.selectedText]}>
-              {day.label}
-            </Text>
-          </Pressable>
-        ))}
+      <View style={styles.row}>
+        <Text style={styles.label}>Date</Text>
+        <SelectField value={date} options={dateOptions} onSelect={changeDate} />
       </View>
 
-      <Text style={styles.heading}>Time</Text>
-      <View style={styles.wrap}>
-        {TIME_SLOTS.map((slotTime) => {
-          const past = days[0].value === date && minutesUntil(date, slotTime) <= 0;
-          const selected = slotTime === time;
-          return (
-            <Pressable
-              key={slotTime}
-              onPress={past ? undefined : () => changeTime(slotTime)}
-              style={[
-                styles.choice,
-                styles.timeChoice,
-                selected && styles.selected,
-                past && styles.past,
-              ]}>
-              <Text
-                style={[
-                  styles.choiceText,
-                  selected && styles.selectedText,
-                  past && styles.pastText,
-                ]}>
-                {slotTime}
-              </Text>
-            </Pressable>
-          );
-        })}
+      <View style={styles.row}>
+        <Text style={styles.label}>Time</Text>
+        <SelectField
+          value={time}
+          placeholder="Choose time"
+          options={timeOptions}
+          onSelect={changeTime}
+        />
       </View>
 
-      <Text style={styles.heading}>Guests</Text>
-      <Stepper value={guests} onChange={changeGuests} min={1} plusDisabled={guests >= 8} />
+      <View style={styles.row}>
+        <Text style={styles.label}>Guests</Text>
+        <View style={styles.field}>
+          <Stepper value={guests} onChange={changeGuests} min={1} plusDisabled={guests >= 8} />
+        </View>
+      </View>
 
-      <Text style={styles.heading}>Your name</Text>
-      <TextInput
-        style={styles.input}
-        value={name}
-        onChangeText={setName}
-        placeholder="Name"
-        placeholderTextColor="#8A7B6E"
-      />
+      <View style={styles.row}>
+        <Text style={styles.label}>Name</Text>
+        <TextInput
+          style={[styles.input, styles.field]}
+          value={name}
+          onChangeText={setName}
+          placeholder="Name"
+          placeholderTextColor="#8A7B6E"
+        />
+      </View>
 
-      <Text style={styles.heading}>Phone</Text>
-      <TextInput
-        style={styles.input}
-        value={phone}
-        onChangeText={setPhone}
-        placeholder="+998 90 123 45 67"
-        placeholderTextColor="#8A7B6E"
-        keyboardType="phone-pad"
-      />
+      <View style={styles.row}>
+        <Text style={styles.label}>Phone</Text>
+        <TextInput
+          style={[styles.input, styles.field]}
+          value={phone}
+          onChangeText={setPhone}
+          placeholder="+998 90 123 45 67"
+          placeholderTextColor="#8A7B6E"
+          keyboardType="phone-pad"
+        />
+      </View>
 
       <View style={styles.space} />
       <BigButton label="Check availability" onPress={checkAvailability} />
@@ -163,49 +153,19 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingBottom: 32,
   },
-  heading: {
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  label: {
+    width: 90,
     fontSize: FontSizes.title,
     fontWeight: "bold",
     color: Colors.brown,
-    marginTop: 16,
-    marginBottom: 8,
   },
-  wrap: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  choice: {
-    minHeight: MIN_BUTTON_HEIGHT,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: Colors.brown,
-    backgroundColor: Colors.cream,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  timeChoice: {
-    minWidth: 80,
-  },
-  selected: {
-    backgroundColor: Colors.terracotta,
-    borderColor: Colors.terracotta,
-  },
-  past: {
-    backgroundColor: "#E4DCCF",
-    borderColor: "#BDB3A6",
-  },
-  choiceText: {
-    fontSize: FontSizes.body,
-    fontWeight: "bold",
-    color: Colors.brown,
-  },
-  selectedText: {
-    color: Colors.cream,
-  },
-  pastText: {
-    color: "#8A7B6E",
+  field: {
+    flex: 1,
   },
   input: {
     minHeight: MIN_BUTTON_HEIGHT,
