@@ -13,7 +13,7 @@ for (let hour = 11; hour <= 22; hour++) {
 }
 
 // "2026-12-18" -> label "Fri 18 Dec"
-function dateLabel(date) {
+export function formatDate(date) {
   const [year, month, day] = date.split("-").map(Number);
   const d = new Date(year, month - 1, day);
   return DAY_NAMES[d.getDay()] + " " + day + " " + MONTH_NAMES[month - 1];
@@ -31,7 +31,7 @@ export function getNextDays(count) {
       String(d.getMonth() + 1).padStart(2, "0") +
       "-" +
       String(d.getDate()).padStart(2, "0");
-    days.push({ value, label: dateLabel(value) });
+    days.push({ value, label: formatDate(value) });
   }
   return days;
 }
@@ -47,5 +47,5 @@ export function minutesUntil(date, time) {
 // { date, time, guests } -> "Fri 18 Dec · 19:00 · 4 guests"
 export function formatSlot(slot) {
   const word = slot.guests === 1 ? "guest" : "guests";
-  return dateLabel(slot.date) + " · " + slot.time + " · " + slot.guests + " " + word;
+  return formatDate(slot.date) + " · " + slot.time + " · " + slot.guests + " " + word;
 }

@@ -18,6 +18,13 @@ export function BookingDraftProvider({ children }) {
     setCustomer(newCustomer);
   }
 
+  // Forget the slot, the customer and the dishes (after the booking is saved).
+  function clearDraft() {
+    setSlot(null);
+    setCustomer(null);
+    setDishes([]);
+  }
+
   // Set the quantity of a dish. Quantity 0 removes the dish.
   function setQuantity(menuItemId, quantity) {
     setDishes((oldDishes) => {
@@ -42,7 +49,7 @@ export function BookingDraftProvider({ children }) {
   }
 
   return (
-    <BookingDraftContext.Provider value={{ dishes, addDish, slot, customer, chooseSlot, setQuantity }}>
+    <BookingDraftContext.Provider value={{ dishes, addDish, slot, customer, chooseSlot, setQuantity, clearDraft }}>
       {children}
     </BookingDraftContext.Provider>
   );

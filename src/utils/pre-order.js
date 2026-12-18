@@ -7,3 +7,8 @@ export function orderItemSubtotal(item) {
 export function preOrderTotal(dishes) {
   return dishes.reduce((sum, item) => sum + orderItemSubtotal(item), 0);
 }
+
+// "1 Plov, 2 Achichuk salad"
+export function formatDishes(items) {
+  return items.map((item) => item.quantity + " " + item.menuItem.name).join(", ");
+}
