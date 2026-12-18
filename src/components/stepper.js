@@ -3,11 +3,18 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Colors, FontSizes, MIN_BUTTON_HEIGHT } from "@/constants/theme";
 
 // The "- 1 +" control. Props: value (number), onChange (function that gets
-// the new number) and min (the smallest allowed number).
-export default function Stepper({ value, onChange, min = 1 }) {
+// the new number), min (the smallest allowed number) and plusDisabled
+// (true greys out the + button and it does nothing).
+export default function Stepper({ value, onChange, min = 1, plusDisabled = false }) {
   function minus() {
     if (value > min) {
       onChange(value - 1);
+    }
+  }
+
+  function plus() {
+    if (!plusDisabled) {
+      onChange(value + 1);
     }
   }
 
@@ -21,9 +28,13 @@ export default function Stepper({ value, onChange, min = 1 }) {
       </Pressable>
       <Text style={styles.value}>{value}</Text>
       <Pressable
-        onPress={() => onChange(value + 1)}
+        onPress={plus}
         accessibilityLabel="More"
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
+        style={({ pressed }) => [
+          styles.button,
+          plusDisabled && styles.disabled,
+          pressed && !plusDisabled && styles.pressed,
+        ]}>
         <Text style={styles.buttonText}>+</Text>
       </Pressable>
     </View>
@@ -46,6 +57,9 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  disabled: {
+    backgroundColor: "#BDB3A6",
   },
   buttonText: {
     color: Colors.cream,
