@@ -1,5 +1,5 @@
-Put photos of your design here:
+# Docs
 
-- docs/wireframes/  — one photo per screen, and one photo of the user flow
-- docs/uml/class-diagram.png
-- docs/uml/sequence-diagram.png
+- `wireframes/` — screen drawings (`screens1.jpg`, `screens2.jpg`) and the user flow (`user-flow.jpg`).
+- `uml/` — the class diagram and the sequence diagram (`.jpg`).
+- `screenshots/` — screenshots of the finished app: home, menu, book a table, pre-order, booking confirmed, my bookings.
